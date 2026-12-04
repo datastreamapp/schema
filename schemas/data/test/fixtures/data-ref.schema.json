@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "minimum": { "$data": "1/Other" }
+    },
+    "Other": {
+      "type": "number"
+    }
+  }
+}

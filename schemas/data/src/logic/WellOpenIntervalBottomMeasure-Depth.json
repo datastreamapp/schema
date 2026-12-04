@@ -1,0 +1,86 @@
+{
+  "$id": "https://datastream.org/schema/data/logic/WellOpenIntervalBottomMeasure-Depth.json",
+  "title": "WellOpenIntervalBottomMeasure-Depth",
+  "description": "WellOpenIntervalBottomMeasure must not be deeper than BoreholeDepthMeasure or WellDepthMeasure. Compared only when the other depth is a number in the same unit.",
+  "errorMessage": "error-WellOpenIntervalBottomMeasure-Depth",
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalBottomMeasure": {
+            "type": "number"
+          },
+          "WellOpenIntervalBottomUnit": true,
+          "BoreholeDepthMeasure": {
+            "type": "number"
+          },
+          "BoreholeDepthUnit": {
+            "const": {
+              "$data": "1/WellOpenIntervalBottomUnit"
+            }
+          }
+        },
+        "required": [
+          "WellOpenIntervalBottomMeasure",
+          "WellOpenIntervalBottomUnit",
+          "BoreholeDepthMeasure",
+          "BoreholeDepthUnit"
+        ]
+      },
+      "then": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalBottomMeasure": {
+            "type": "number",
+            "minimum": {
+              "$data": "1/BoreholeDepthMeasure"
+            }
+          }
+        },
+        "required": ["WellOpenIntervalBottomMeasure"]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalBottomMeasure": {
+            "type": "number"
+          },
+          "WellOpenIntervalBottomUnit": true,
+          "WellDepthMeasure": {
+            "type": "number"
+          },
+          "WellDepthUnit": {
+            "const": {
+              "$data": "1/WellOpenIntervalBottomUnit"
+            }
+          }
+        },
+        "required": [
+          "WellOpenIntervalBottomMeasure",
+          "WellOpenIntervalBottomUnit",
+          "WellDepthMeasure",
+          "WellDepthUnit"
+        ]
+      },
+      "then": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalBottomMeasure": {
+            "type": "number",
+            "minimum": {
+              "$data": "1/WellDepthMeasure"
+            }
+          }
+        },
+        "required": ["WellOpenIntervalBottomMeasure"]
+      }
+    }
+  ]
+}
