@@ -398,6 +398,9 @@
     },
     {
       "$ref": "./logic/WellOpenIntervalTopMeasure-Depth.json"
+    },
+    {
+      "$ref": "./logic/WellOpenIntervalBottomMeasure-Depth.json"
     }
   ]
 }

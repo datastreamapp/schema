@@ -339,30 +339,241 @@ for (const [name, validator] of validators) {
   }
 }
 
-test('Should reject WellOpenIntervalBottomMeasure below BoreholeDepthMeasure', { todo: 'needs cross-field compare, not supported by build' }, async () => {
+test('Should reject WellOpenIntervalBottomMeasure below BoreholeDepthMeasure', async () => {
   validate({ ActivityMediaName: 'Groundwater', WellOpenIntervalBottomMeasure: -30, WellOpenIntervalBottomUnit: 'm', BoreholeDepthMeasure: -20, BoreholeDepthUnit: 'm' })
   assert.equal(checkProperty(validate.errors, 'message', 'error-WellOpenIntervalBottomMeasure-Depth'), true)
 })
 
-test('Should reject WellOpenIntervalBottomMeasure below WellDepthMeasure', { todo: 'needs cross-field compare, not supported by build' }, async () => {
+test('Should reject WellOpenIntervalBottomMeasure below WellDepthMeasure', async () => {
   validate({ ActivityMediaName: 'Groundwater', WellOpenIntervalBottomMeasure: -30, WellOpenIntervalBottomUnit: 'm', WellDepthMeasure: -20, WellDepthUnit: 'm' })
   assert.equal(checkProperty(validate.errors, 'message', 'error-WellOpenIntervalBottomMeasure-Depth'), true)
 })
 
-test('Should accept WellOpenIntervalBottomMeasure equal to WellDepthMeasure', { todo: 'needs cross-field compare, not supported by build' }, async () => {
+test('Should accept WellOpenIntervalBottomMeasure equal to WellDepthMeasure', async () => {
   validate({ ActivityMediaName: 'Groundwater', WellOpenIntervalBottomMeasure: -20, WellOpenIntervalBottomUnit: 'm', WellDepthMeasure: -20, WellDepthUnit: 'm' })
   assert.equal(checkProperty(validate.errors, 'message', 'error-WellOpenIntervalBottomMeasure-Depth'), false)
 })
 
-test('Should accept WellOpenIntervalBottomMeasure above BoreholeDepthMeasure', { todo: 'needs cross-field compare, not supported by build' }, async () => {
+test('Should accept WellOpenIntervalBottomMeasure above BoreholeDepthMeasure', async () => {
   validate({ ActivityMediaName: 'Groundwater', WellOpenIntervalBottomMeasure: -10, WellOpenIntervalBottomUnit: 'm', BoreholeDepthMeasure: -20, BoreholeDepthUnit: 'm' })
   assert.equal(checkProperty(validate.errors, 'message', 'error-WellOpenIntervalBottomMeasure-Depth'), false)
 })
 
-test('Should accept WellOpenIntervalBottomMeasure when no other depth is provided', { todo: 'needs cross-field compare, not supported by build' }, async () => {
+test('Should accept WellOpenIntervalBottomMeasure when no other depth is provided', async () => {
   validate({ ActivityMediaName: 'Groundwater', WellOpenIntervalBottomMeasure: -10, WellOpenIntervalBottomUnit: 'm' })
   assert.equal(checkProperty(validate.errors, 'message', 'error-WellOpenIntervalBottomMeasure-Depth'), false)
 })
+
+const BOTTOM_KEY = 'error-WellOpenIntervalBottomMeasure-Depth'
+const raisesBottom = (validator, payload) => {
+  validator(payload)
+  return checkProperty(validator.errors, 'message', BOTTOM_KEY)
+}
+const bottomSiblings = [siblings[1], siblings[2]]
+const bottomRow = (
+  sibling,
+  siblingValue,
+  { bottomValue = -30, bottomUnit = 'm', unit = 'm' } = {}
+) => {
+  const [measure, unitKey] = sibling
+  return groundwater({
+    WellOpenIntervalBottomMeasure: bottomValue,
+    WellOpenIntervalBottomUnit: bottomUnit,
+    [measure]: siblingValue,
+    [unitKey]: unit
+  })
+}
+
+test('Should accept WellOpenIntervalBottomMeasure equal to BoreholeDepthMeasure', async () => {
+  for (const [name, validator] of validators) {
+    const row = bottomRow(siblings[1], -20, { bottomValue: -20 })
+    assert.equal(raisesBottom(validator, row), false, name)
+  }
+})
+
+test('Should reject WellOpenIntervalBottomMeasure below BoreholeDepthMeasure when WellDepthMeasure is not exceeded', async () => {
+  for (const [name, validator] of validators) {
+    const row = groundwater({
+      WellOpenIntervalBottomMeasure: -25,
+      WellOpenIntervalBottomUnit: 'm',
+      BoreholeDepthMeasure: -20,
+      BoreholeDepthUnit: 'm',
+      WellDepthMeasure: -30,
+      WellDepthUnit: 'm'
+    })
+    assert.equal(raisesBottom(validator, row), true, name)
+  }
+})
+
+test('Should reject WellOpenIntervalBottomMeasure below WellDepthMeasure when BoreholeDepthMeasure is not exceeded', async () => {
+  for (const [name, validator] of validators) {
+    const row = groundwater({
+      WellOpenIntervalBottomMeasure: -25,
+      WellOpenIntervalBottomUnit: 'm',
+      BoreholeDepthMeasure: -30,
+      BoreholeDepthUnit: 'm',
+      WellDepthMeasure: -20,
+      WellDepthUnit: 'm'
+    })
+    assert.equal(raisesBottom(validator, row), true, name)
+  }
+})
+
+test('Should not compare WellOpenIntervalBottomMeasure with an empty or non-numeric other depth', async () => {
+  for (const [name, validator] of validators) {
+    for (const sibling of bottomSiblings) {
+      for (const value of ['', 'abc']) {
+        assert.equal(
+          raisesBottom(validator, bottomRow(sibling, value)),
+          false,
+          `${name} ${sibling[0]} ${JSON.stringify(value)}`
+        )
+      }
+    }
+  }
+})
+
+test('Should not compare an empty or non-numeric WellOpenIntervalBottomMeasure', async () => {
+  for (const [name, validator] of validators) {
+    for (const sibling of bottomSiblings) {
+      for (const value of ['', 'abc']) {
+        assert.equal(
+          raisesBottom(validator, bottomRow(sibling, -20, { bottomValue: value })),
+          false,
+          `${name} ${sibling[0]} bottom ${JSON.stringify(value)}`
+        )
+      }
+    }
+  }
+})
+
+test('Should not throw on a row with no depths (Bottom)', async () => {
+  for (const [name, validator] of validators) {
+    assert.doesNotThrow(() => validator(groundwater({})), name)
+    assert.equal(
+      checkProperty(validator.errors, 'message', BOTTOM_KEY),
+      false,
+      name
+    )
+  }
+})
+
+test('Should not compare WellOpenIntervalBottomMeasure when the other depth has no unit', async () => {
+  for (const [name, validator] of validators) {
+    for (const [measure] of bottomSiblings) {
+      const row = groundwater({
+        WellOpenIntervalBottomMeasure: -30,
+        WellOpenIntervalBottomUnit: 'm',
+        [measure]: -20
+      })
+      assert.equal(raisesBottom(validator, row), false, `${name} ${measure}`)
+    }
+  }
+})
+
+test('Should reject WellOpenIntervalBottomMeasure against a null other depth (null reads as 0, known limit)', async () => {
+  for (const [name, validator] of validators) {
+    const row = groundwater({
+      WellOpenIntervalBottomMeasure: -10,
+      WellOpenIntervalBottomUnit: 'm',
+      BoreholeDepthMeasure: null,
+      BoreholeDepthUnit: 'm'
+    })
+    assert.equal(raisesBottom(validator, row), true, name)
+  }
+})
+
+test('Should not compare WellOpenIntervalBottomMeasure in ft with BoreholeDepthMeasure in m', async () => {
+  for (const [name, validator] of validators) {
+    const row = bottomRow(siblings[1], -20, { bottomUnit: 'ft', unit: 'm' })
+    assert.equal(raisesBottom(validator, row), false, name)
+  }
+})
+
+test('Should not compare WellOpenIntervalBottomMeasure in m with WellDepthMeasure in ft', async () => {
+  for (const [name, validator] of validators) {
+    const row = bottomRow(siblings[2], -20, { bottomUnit: 'm', unit: 'ft' })
+    assert.equal(raisesBottom(validator, row), false, name)
+  }
+})
+
+test('Should reject WellOpenIntervalBottomMeasure below WellDepthMeasure when both are in ft', async () => {
+  for (const [name, validator] of validators) {
+    const row = bottomRow(siblings[2], -20, { bottomUnit: 'ft', unit: 'ft' })
+    assert.equal(raisesBottom(validator, row), true, name)
+  }
+})
+
+const bottomStringCases = [
+  [
+    'Bottom -30 below Borehole -20',
+    {
+      WellOpenIntervalBottomMeasure: -30,
+      WellOpenIntervalBottomUnit: 'm',
+      BoreholeDepthMeasure: -20,
+      BoreholeDepthUnit: 'm'
+    },
+    true
+  ],
+  [
+    'Bottom -20 above Borehole -30',
+    {
+      WellOpenIntervalBottomMeasure: -20,
+      WellOpenIntervalBottomUnit: 'm',
+      BoreholeDepthMeasure: -30,
+      BoreholeDepthUnit: 'm'
+    },
+    false
+  ],
+  [
+    'Bottom -20 equal Borehole -20',
+    {
+      WellOpenIntervalBottomMeasure: -20,
+      WellOpenIntervalBottomUnit: 'm',
+      BoreholeDepthMeasure: -20,
+      BoreholeDepthUnit: 'm'
+    },
+    false
+  ],
+  [
+    'Bottom -30 below Well -20',
+    {
+      WellOpenIntervalBottomMeasure: -30,
+      WellOpenIntervalBottomUnit: 'm',
+      WellDepthMeasure: -20,
+      WellDepthUnit: 'm'
+    },
+    true
+  ],
+  [
+    'Bottom -30 equal Well -30',
+    {
+      WellOpenIntervalBottomMeasure: -30,
+      WellOpenIntervalBottomUnit: 'm',
+      WellDepthMeasure: -30,
+      WellDepthUnit: 'm'
+    },
+    false
+  ],
+  [
+    'Bottom -10 with no other depth',
+    { WellOpenIntervalBottomMeasure: -10, WellOpenIntervalBottomUnit: 'm' },
+    false
+  ]
+]
+for (const [name, validator] of validators) {
+  for (const [label, row, rejected] of bottomStringCases) {
+    test(`Should ${rejected ? 'reject' : 'accept'} ${label} as numbers and as text (${name})`, async () => {
+      for (const form of forms) {
+        assert.equal(
+          raisesBottom(validator, groundwater(inForm(row, form))),
+          rejected,
+          form
+        )
+      }
+    })
+  }
+}
 
 test('Should reject Water level elevation without ResultValueType Calculated', async () => {
   validate({ ActivityMediaName: 'Groundwater', CharacteristicName: 'Water level elevation', ResultValue: 100, ResultUnit: 'm', ResultValueType: 'Actual' })

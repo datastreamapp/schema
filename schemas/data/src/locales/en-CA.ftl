@@ -116,6 +116,7 @@ error-ResultValue-DOY-Range = The ResultValue for "DOY (day of year)" must be be
 error-WaterLevelElevation-ResultAnalyticalMethodName = ResultAnalyticalMethodName is required for this calculated characteristic ("Water level elevation"). Use the ResultAnalyticalMethodName field to describe the datum, and calculation method.
 error-WaterLevelElevation-ResultValueType = ResultAnalyticalMethodName is required for this calculated characteristic ("Water level elevation"). Ensure that the ResultType for this characteristic is "calculated", and use the ResultAnalyticalMethodName field to describe the datum, and calculation method.
 error-WellOpenIntervalTopMeasure-Depth = TEMP-WORDING-PENDING-DATA-SPECIALISTS error-WellOpenIntervalTopMeasure-Depth
+error-WellOpenIntervalBottomMeasure-Depth = TEMP-WORDING-PENDING-DATA-SPECIALISTS error-WellOpenIntervalBottomMeasure-Depth
 
 ## quality-control
 # qc-CharacteristicName-Deprecated = CharacteristicName has been deprecated. Review most up to date template for alternate or contact us.
