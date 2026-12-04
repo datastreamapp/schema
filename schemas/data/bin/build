@@ -5,6 +5,14 @@ set -euo pipefail
 # list in wqx 3.0.298 overflowed the stack when compiled inline.
 maxEnumLength=1500
 
+# $data stays out of primary and quality-control (ETL fastjsonschema, /schema) and backend (infra -r).
+ajv_for () {
+	case $1 in
+		extract|frontend) echo ./bin/ajv-data.js ;;
+		*) echo ajv ;;
+	esac
+}
+
 pre () {
 	src=$1
 	cp src/${src}.json src/${src}.build.json
@@ -46,7 +54,7 @@ validate () {
 	src=$1
 	opts=${*:2}
 
-	ajv validate src/${src}.build.json --valid --strict true ${opts} \
+	$(ajv_for ${src}) validate src/${src}.build.json --valid --strict true ${opts} \
 	    -r node_modules/wqx/json-schema/definitions.json \
 		-r src/definitions.build.json
 }
@@ -66,7 +74,7 @@ transpile () {
 	opts=${*:3}
 
 	jq "${cmd}" src/${src}.build.json > ${src}/index.js
-	ajv transpile ${src}/index.js ${opts} \
+	$(ajv_for ${src}) transpile ${src}/index.js ${opts} \
 	    -r node_modules/wqx/json-schema/definitions.json \
 		-r json-schema/definitions.json \
 		-o ${src}/index.js
