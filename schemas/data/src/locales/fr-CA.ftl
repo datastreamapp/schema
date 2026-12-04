@@ -129,6 +129,7 @@ error-MonitoringLocationType-Well-WellUseType = WellUseType (type d'usage du pui
 error-ResultValue-DOY-Range = Le ResultValue (valeur du résultat) pour « DOY (day of year) » (jour de l'année) doit être comprise entre 1 et 366 (366 uniquement pour les années bissextiles).
 error-WaterLevelElevation-ResultAnalyticalMethodName = ResultAnalyticalMethodName (nom de la méthode analytique du résultat) est obligatoire pour cette caractéristique calculée (« Water level elevation » (élevation du niveau d'eau)). Utilisez le champ ResultAnalyticalMethodName pour décrire le datum, et la méthode de calcul.
 error-WaterLevelElevation-ResultValueType = ResultAnalyticalMethodName (nom de la méthode analytique du résultat) est obligatoire pour cete caractéristique calculée (« Water level elevation » (élevation du niveau d'eau)). Assurez-vous que le ResultType (type de résultat) de cette caractéristique est saisie comme « Calculated » (calculé), puis utilisez le champ ResultAnalyticalMethodName pour décrire le système de référence et la méthode de calcul.
+error-WellOpenIntervalTopMeasure-Depth = TEMP-WORDING-PENDING-DATA-SPECIALISTS error-WellOpenIntervalTopMeasure-Depth
 
 ## quality-control
 # qc-CharacteristicName-Deprecated = 
