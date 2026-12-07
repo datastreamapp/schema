@@ -7,7 +7,7 @@
   "unevaluatedProperties": true,
   "properties": {
     "ResultComment": {
-      "$ref": "../definitions.json#/definitions/trim"
+      "$ref": "../definitions.json#/definitions/trim-multiline"
     }
   },
   "required": []
