@@ -471,6 +471,12 @@
       "pattern": "^(?!\\s).+(?<!\\s)$",
       "maxLength": 4000
     },
+    "trim-multiline": {
+      "description": "Same as trim, but allows line breaks inside the value.",
+      "type": "string",
+      "pattern": "^(?!\\s)[\\s\\S]+(?<!\\s)$",
+      "maxLength": 4000
+    },
     "cr-char": {
       "description": "carrage return",
       "type": "string",
