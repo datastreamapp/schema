@@ -1,0 +1,125 @@
+{
+  "$id": "https://datastream.org/schema/data/logic/WellOpenIntervalTopMeasure-Depth.json",
+  "title": "WellOpenIntervalTopMeasure-Depth",
+  "description": "WellOpenIntervalTopMeasure must be above (shallower than) WellOpenIntervalBottomMeasure, BoreholeDepthMeasure and WellDepthMeasure. Compared only when the other depth is a number in the same unit.",
+  "errorMessage": "error-WellOpenIntervalTopMeasure-Depth",
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalTopMeasure": {
+            "type": "number"
+          },
+          "WellOpenIntervalTopUnit": true,
+          "WellOpenIntervalBottomMeasure": {
+            "type": "number"
+          },
+          "WellOpenIntervalBottomUnit": {
+            "const": {
+              "$data": "1/WellOpenIntervalTopUnit"
+            }
+          }
+        },
+        "required": [
+          "WellOpenIntervalTopMeasure",
+          "WellOpenIntervalTopUnit",
+          "WellOpenIntervalBottomMeasure",
+          "WellOpenIntervalBottomUnit"
+        ]
+      },
+      "then": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalTopMeasure": {
+            "type": "number",
+            "exclusiveMinimum": {
+              "$data": "1/WellOpenIntervalBottomMeasure"
+            }
+          }
+        },
+        "required": ["WellOpenIntervalTopMeasure"]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalTopMeasure": {
+            "type": "number"
+          },
+          "WellOpenIntervalTopUnit": true,
+          "BoreholeDepthMeasure": {
+            "type": "number"
+          },
+          "BoreholeDepthUnit": {
+            "const": {
+              "$data": "1/WellOpenIntervalTopUnit"
+            }
+          }
+        },
+        "required": [
+          "WellOpenIntervalTopMeasure",
+          "WellOpenIntervalTopUnit",
+          "BoreholeDepthMeasure",
+          "BoreholeDepthUnit"
+        ]
+      },
+      "then": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalTopMeasure": {
+            "type": "number",
+            "exclusiveMinimum": {
+              "$data": "1/BoreholeDepthMeasure"
+            }
+          }
+        },
+        "required": ["WellOpenIntervalTopMeasure"]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalTopMeasure": {
+            "type": "number"
+          },
+          "WellOpenIntervalTopUnit": true,
+          "WellDepthMeasure": {
+            "type": "number"
+          },
+          "WellDepthUnit": {
+            "const": {
+              "$data": "1/WellOpenIntervalTopUnit"
+            }
+          }
+        },
+        "required": [
+          "WellOpenIntervalTopMeasure",
+          "WellOpenIntervalTopUnit",
+          "WellDepthMeasure",
+          "WellDepthUnit"
+        ]
+      },
+      "then": {
+        "type": "object",
+        "unevaluatedProperties": true,
+        "properties": {
+          "WellOpenIntervalTopMeasure": {
+            "type": "number",
+            "exclusiveMinimum": {
+              "$data": "1/WellDepthMeasure"
+            }
+          }
+        },
+        "required": ["WellOpenIntervalTopMeasure"]
+      }
+    }
+  ]
+}
