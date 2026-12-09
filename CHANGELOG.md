@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **WQX update** (`wqx` `3.0.298` → `3.0.299`): `CharacteristicName` gains `2,6-Dimethyloctadecane`. Two existing legacy names, `2-Cyclohexen-1-one, 2-bromo-3,5,5-trimethyl-6-[2,2,2-trifluoro-1-hydroxy-1-(trifluoromethyl)ethyl]-` and `Flow stream stage (choice list)`, now carry the `**-**` prefix in the legacy list.
 - **Groundwater well-interval depth errors** — `WellOpenIntervalTopMeasure` must be above `WellOpenIntervalBottomMeasure`, `BoreholeDepthMeasure` and `WellDepthMeasure` (`error-WellOpenIntervalTopMeasure-Depth`). `WellOpenIntervalBottomMeasure` must not be deeper than `BoreholeDepthMeasure` or `WellDepthMeasure` (`error-WellOpenIntervalBottomMeasure-Depth`). Depths are compared only when both are numbers in the same unit. The rules apply to the `extract` and `frontend` schemas. The message text is a temporary placeholder until the Data Specialists supply the wording.
 
 ### Changed

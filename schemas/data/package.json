@@ -32,7 +32,7 @@
   },
   "homepage": "https://github.com/datastreamapp/schema#readme",
   "dependencies": {
-    "wqx": "3.0.298"
+    "wqx": "3.0.299"
   },
   "devDependencies": {
     "change-case": "^5.0.0"
