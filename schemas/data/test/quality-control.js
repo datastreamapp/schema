@@ -677,7 +677,7 @@ test('Should ignore ActivityType when ResultAnalyticalMethodContext is not YSI',
 test('Should reject ResultDetectionQuantitationLimit when measure is below 0', async (t) => {
   const valid = validate({
     ResultDetectionQuantitationLimitMeasure: -1,
-    ResultDetectionQuantitationLimitUnit: 'mg/l',
+    ResultDetectionQuantitationLimitUnit: 'mg/L',
   })
   assert.equal(valid, false)
   assert.equal(
@@ -692,7 +692,7 @@ test('Should reject ResultDetectionQuantitationLimit when measure is below 0', a
 test('Should accept ResultDetectionQuantitationLimit when measure is above 0', async (t) => {
   const valid = validate({
     ResultDetectionQuantitationLimitMeasure: 1,
-    ResultDetectionQuantitationLimitUnit: 'mg/l',
+    ResultDetectionQuantitationLimitUnit: 'mg/L',
   })
   assert.equal(valid, true)
 })
