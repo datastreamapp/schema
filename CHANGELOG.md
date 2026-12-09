@@ -5,6 +5,16 @@ All notable changes to `@datastreamapp/data-schema` are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-04
+
+### Added
+
+- **Groundwater well-interval depth errors** — `WellOpenIntervalTopMeasure` must be above `WellOpenIntervalBottomMeasure`, `BoreholeDepthMeasure` and `WellDepthMeasure` (`error-WellOpenIntervalTopMeasure-Depth`). `WellOpenIntervalBottomMeasure` must not be deeper than `BoreholeDepthMeasure` or `WellDepthMeasure` (`error-WellOpenIntervalBottomMeasure-Depth`). Depths are compared only when both are numbers in the same unit. The rules apply to the `extract` and `frontend` schemas. The message text is a temporary placeholder until the Data Specialists supply the wording.
+
+### Changed
+
+- **Build** — `extract` and `frontend` compile with Ajv `$data`, so a rule can compare two fields.
+
 ## [3.1.0] - 2026-11-27
 
 ### Added
