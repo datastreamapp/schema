@@ -115,8 +115,8 @@ error-MonitoringLocationType-Well-WellUseType = WellUseType is required when Mon
 error-ResultValue-DOY-Range = The ResultValue for "DOY (day of year)" must be between 1 and 366 (366 only in leap years).
 error-WaterLevelElevation-ResultAnalyticalMethodName = ResultAnalyticalMethodName is required for this calculated characteristic ("Water level elevation"). Use the ResultAnalyticalMethodName field to describe the datum, and calculation method.
 error-WaterLevelElevation-ResultValueType = ResultAnalyticalMethodName is required for this calculated characteristic ("Water level elevation"). Ensure that the ResultType for this characteristic is "calculated", and use the ResultAnalyticalMethodName field to describe the datum, and calculation method.
-error-WellOpenIntervalTopMeasure-Depth = TEMP-WORDING-PENDING-DATA-SPECIALISTS error-WellOpenIntervalTopMeasure-Depth
-error-WellOpenIntervalBottomMeasure-Depth = TEMP-WORDING-PENDING-DATA-SPECIALISTS error-WellOpenIntervalBottomMeasure-Depth
+error-WellOpenIntervalTopMeasure-Depth = The WellOpenIntervalTopMeasure must be higher (shallower) than the WellOpenIntervalBottomMeasure, WellDepthMeasure, and/or the BoreholeDepthMeasure. Check your source data to confirm depth measures and units.
+error-WellOpenIntervalBottomMeasure-Depth = The WellOpenIntervalBottomMeasure must be higher (shallower) than, or equal to the WellDepthMeasure and/or the BoreholeDepthMeasure. Check your source data to confirm depth measures and units.
 
 ## quality-control
 # qc-CharacteristicName-Deprecated = CharacteristicName has been deprecated. Review most up to date template for alternate or contact us.
