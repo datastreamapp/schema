@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import en from '../locales/en-CA.js'
@@ -162,4 +163,16 @@ test('frontend surfaces the friendly timezone message', async (t) => {
     'ActivityStartTimeZone'
   )
   assert.match(message, /-06:00/)
+})
+
+test('locale source files use straight quotes only', async (t) => {
+  const dir = new URL('../src/locales/', import.meta.url)
+  const curly = /[“”‘’]/
+  const bad = []
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.ftl'))) {
+    readFileSync(new URL(file, dir), 'utf8')
+      .split('\n')
+      .forEach((line, i) => curly.test(line) && bad.push(`${file}:${i + 1}`))
+  }
+  assert.deepEqual(bad, [])
 })
