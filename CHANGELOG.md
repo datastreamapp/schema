@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-15
+
 ### Fixed
 
 - **Straight quotes in messages** — the `en-CA` and `fr-CA` messages no longer contain curly quotes or apostrophes, which showed as garbled characters (for example `Äú`) in `errors.csv` when opened in Excel on a Mac. A test now fails if one returns.
