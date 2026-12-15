@@ -5,6 +5,14 @@ All notable changes to `@datastreamapp/data-schema` are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Straight quotes in messages** — the `en-CA` and `fr-CA` messages no longer contain curly quotes or apostrophes, which showed as garbled characters (for example `Äú`) in `errors.csv` when opened in Excel on a Mac. A test now fails if one returns.
+- **Well-interval depth messages** — `error-WellOpenIntervalTopMeasure-Depth` and `error-WellOpenIntervalBottomMeasure-Depth` now have the final English and French wording, replacing the temporary placeholder shipped in 3.2.0.
+- **`MonitoringLocationType` with groundwater** — `Unspecified` and `Wetland` are no longer rejected with `ActivityMediaName` `Groundwater` or `Porewater` (`error-MonitoringLocationType-SurfaceWaterOnly-ActivityMediaName`).
+
 ## [3.2.0] - 2026-12-04
 
 ### Added
