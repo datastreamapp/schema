@@ -695,14 +695,14 @@ for (const value of ['Water level elevation', 'Water level in well, depth from a
   })
 }
 
-for (const value of ['Atmosphere', 'Canal Drainage', 'Canal Irrigation', 'Canal Transport', 'Estuary', 'Great Lake', 'Lake/Pond', 'Ocean', 'Pond-Stormwater', 'Reservoir', 'River/Stream', 'Storm Sewer', 'Unspecified', 'Wetland']) {
+for (const value of ['Atmosphere', 'Canal Drainage', 'Canal Irrigation', 'Canal Transport', 'Estuary', 'Great Lake', 'Lake/Pond', 'Ocean', 'Pond-Stormwater', 'Reservoir', 'River/Stream', 'Storm Sewer']) {
   test(`Should reject surface-water-only MonitoringLocationType with Groundwater: ${value}`, async () => {
     validate({ ActivityMediaName: 'Groundwater', MonitoringLocationType: value })
     assert.equal(checkProperty(validate.errors, 'message', 'error-MonitoringLocationType-SurfaceWaterOnly-ActivityMediaName'), true)
   })
 }
 
-for (const value of ['Atmosphere', 'Canal Drainage', 'Canal Irrigation', 'Canal Transport', 'Estuary', 'Great Lake', 'Lake/Pond', 'Ocean', 'Pond-Stormwater', 'Reservoir', 'River/Stream', 'Storm Sewer', 'Unspecified', 'Wetland']) {
+for (const value of ['Atmosphere', 'Canal Drainage', 'Canal Irrigation', 'Canal Transport', 'Estuary', 'Great Lake', 'Lake/Pond', 'Ocean', 'Pond-Stormwater', 'Reservoir', 'River/Stream', 'Storm Sewer']) {
   test(`Should reject surface-water-only MonitoringLocationType with Porewater: ${value}`, async () => {
     validate({ ActivityMediaName: 'Porewater', MonitoringLocationType: value })
     assert.equal(checkProperty(validate.errors, 'message', 'error-MonitoringLocationType-SurfaceWaterOnly-ActivityMediaName'), true)
@@ -721,6 +721,15 @@ for (const [site, media] of [['Ocean', 'Ocean Water'], ['River/Stream', 'Surface
     validate({ ActivityMediaName: media, MonitoringLocationType: site })
     assert.equal(checkProperty(validate.errors, 'message', 'error-MonitoringLocationType-SurfaceWaterOnly-ActivityMediaName'), false)
   })
+}
+
+for (const media of ['Groundwater', 'Porewater']) {
+  for (const value of ['Unspecified', 'Wetland']) {
+    test(`Should accept MonitoringLocationType with ${media}: ${value}`, async () => {
+      validate({ ActivityMediaName: media, MonitoringLocationType: value })
+      assert.equal(checkProperty(validate.errors, 'message', 'error-MonitoringLocationType-SurfaceWaterOnly-ActivityMediaName'), false)
+    })
+  }
 }
 
 test('Should accept Spring with Groundwater', async () => {
